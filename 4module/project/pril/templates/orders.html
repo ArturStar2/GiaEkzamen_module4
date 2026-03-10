@@ -1,0 +1,27 @@
+<a href="{% url 'admin_page' %}">Назад</a>
+<br><br>
+<h1>Список заказов</h1>
+
+<a href="{% url 'add_order' %}">Добавить заказ</a>
+<br><br>
+
+{% for order in orders %}
+<div style="border:2px solid black; padding:10px; margin:10px; display:flex;">
+
+<div style="flex:1;">
+Артикул: {{ order.product.article }}<br>
+Статус заказа: {{ order.status.state }}<br>
+Адрес пункта выдачи: {{ order.pickup_point }}<br>
+Дата заказа: {{ order.order_date }}
+</div>
+
+<div style="width:150px;">
+Дата доставки:<br>
+{{ order.delivery_date }}
+</div>
+
+<a href="{% url 'edit_order' order.id %}">Редактировать</a>
+<a href="{% url 'delete_order' order.id %}">Удалить</a>
+
+</div>
+{% endfor %}

@@ -1,0 +1,62 @@
+<h1>
+{% if mode == 'add' %}Добавление заказа{% else %}Редактирование заказа{% endif %}
+</h1>
+
+<form method="post">
+{% csrf_token %}
+
+Артикул заказа:
+<input type="text" name="nomer_zakaza" value="{{ order.nomer_zakaza }}">
+<br><br>
+
+Товар:
+<select name="product">
+{% for p in products %}
+<option value="{{ p.article }}">{{ p.name }}</option>
+{% endfor %}
+</select>
+<br><br>
+
+Количество:
+<input type="number" name="kolichestvo" value="{{ order.kolichestvo }}">
+<br><br>
+
+Статус:
+<select name="status">
+{% for s in statuses %}
+<option value="{{ s.id }}">{{ s.state }}</option>
+{% endfor %}
+</select>
+<br><br>
+
+Пункт выдачи:
+<select name="pickup_point">
+{% for p in points %}
+<option value="{{ p.id }}">{{ p }}</option>
+{% endfor %}
+</select>
+<br><br>
+
+Пользователь:
+<select name="user">
+{% for u in users %}
+<option value="{{ u.id }}">{{ u.fio }}</option>
+{% endfor %}
+</select>
+<br><br>
+
+Дата заказа:
+<input type="date" name="order_date" value="{{ order.order_date }}">
+<br><br>
+
+Дата выдачи:
+<input type="date" name="delivery_date" value="{{ order.delivery_date }}">
+<br><br>
+
+Код получения:
+<input type="text" name="receive_code" value="{{ order.receive_code }}">
+<br><br>
+
+<button type="submit">Сохранить</button>
+
+</form>
